@@ -1,0 +1,18 @@
+name: build
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - run: cl /nologo /O2 /LD /EHsc /MT krp_timingboard.cpp user32.lib /Fe:krp_timingboard.dll
+      - run: copy krp_timingboard.dll krp_timingboard.dlo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: krp_timingboard
+          path: |
+            krp_timingboard.dlo
+            krp_timingboard.ini
